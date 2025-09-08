@@ -1,12 +1,50 @@
-import { Component } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Input, OnInit,
+  Output,
+  ViewChild
+} from '@angular/core';
+import { CounterControlsComponent } from "./counter-controls/counter-controls.component";
+import { CurrencyPipe } from "@angular/common";
 
 @Component({
   selector: 'app-counter',
   standalone: true,
-  imports: [],
+  imports: [
+    CounterControlsComponent,
+    CurrencyPipe
+  ],
   templateUrl: './counter.component.html',
   styleUrl: './counter.component.scss'
 })
-export class CounterComponent {
+export class CounterComponent implements AfterViewInit, OnInit {
+  @Input() public initialCounterValue: number = 0;
+  @Output() public reachedTen: EventEmitter<void> = new EventEmitter<void>();
 
+  // @ts-ignore
+  public counterValue: number;
+
+  @ViewChild('counter') public counter!: ElementRef;
+  @ViewChild('controls') public controls!: CounterControlsComponent;
+
+  public ngOnInit(): void {
+    this.counterValue = this.initialCounterValue;
+  }
+
+  public ngAfterViewInit(): void {
+    // this.counter.nativeElement.textContent = '100';
+    this.controls.dummyMethod();
+    this.reachedTen.emit();
+  }
+
+  @HostListener('window:scroll', ['$event'])
+  public onScroll(): void {
+    console.log('CounterComponent.onScroll()');
+  }
+
+  protected readonly fdescribe = fdescribe;
 }

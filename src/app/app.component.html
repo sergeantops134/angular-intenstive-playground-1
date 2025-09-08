@@ -1,1 +1,8 @@
-<app-counter/>
+<app-counter [initialCounterValue]="initialValueForFirstCounter | date:'dd.MM.YYYY': ''" (reachedTen)="onReachedTen($event)"/>
+<app-counter [initialCounterValue]="3"/>
+<app-counter [initialCounterValue]="5"/>
+
+<div
+  [class]="'counter-container'"
+  (click)="onCounterContainerClicked($event)"
+></div>
