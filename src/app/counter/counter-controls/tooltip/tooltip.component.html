@@ -1,0 +1,13 @@
+<div class="content" [ngSwitch]="type">
+  <ng-container *ngSwitchCase="'info'">
+    <p class="info-content" *customNgIf="true">
+      <ng-container *ngTemplateOutlet="text"></ng-container>
+    </p>
+  </ng-container>
+  <p class="warning-content" *ngSwitchCase="'warning'">
+    <ng-container *ngTemplateOutlet="text"></ng-container>
+  </p>
+  <p *ngSwitchDefault>
+    <ng-container *ngTemplateOutlet="text"></ng-container>
+  </p>
+</div>

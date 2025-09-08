@@ -1,12 +1,16 @@
 import { Component, ContentChild, TemplateRef } from '@angular/core';
-import { NgComponentOutlet, NgTemplateOutlet } from "@angular/common";
+import { NgComponentOutlet, NgForOf, NgIf, NgTemplateOutlet } from "@angular/common";
+import { TooltipComponent } from "./tooltip/tooltip.component";
 
 @Component({
   selector: 'app-counter-controls',
   standalone: true,
   imports: [
     NgComponentOutlet,
-    NgTemplateOutlet
+    NgTemplateOutlet,
+    NgIf,
+    NgForOf,
+    TooltipComponent
   ],
   templateUrl: './counter-controls.component.html',
   styleUrl: './counter-controls.component.scss'
@@ -14,7 +18,28 @@ import { NgComponentOutlet, NgTemplateOutlet } from "@angular/common";
 export class CounterControlsComponent {
   @ContentChild('p') public label!: TemplateRef<unknown>;
 
-  public dummyMethod(): void {
+  public users: { name: string, age: number }[] = [
+    {
+      name: 'Andrew',
+      age: 25
+    },
+    {
+      name: 'John',
+      age: 30
+    },
+    {
+      name: 'Mary',
+      age: 28
+    }
+  ];
+
+  public dummyMethod(): string {
     console.log('CounterControlsComponent.dummyMethod()');
+
+    return 'some value';
+  }
+
+  public trackByFn(user: { name: string, age: number }): string {
+    return user.name;
   }
 }

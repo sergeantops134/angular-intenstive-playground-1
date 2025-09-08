@@ -9,14 +9,16 @@ import {
   ViewChild
 } from '@angular/core';
 import { CounterControlsComponent } from "./counter-controls/counter-controls.component";
-import { CurrencyPipe } from "@angular/common";
+import { NgClass, NgOptimizedImage, NgStyle } from "@angular/common";
 
 @Component({
   selector: 'app-counter',
   standalone: true,
   imports: [
     CounterControlsComponent,
-    CurrencyPipe
+    NgClass,
+    NgStyle,
+    NgOptimizedImage
   ],
   templateUrl: './counter.component.html',
   styleUrl: './counter.component.scss'
@@ -27,6 +29,8 @@ export class CounterComponent implements AfterViewInit, OnInit {
 
   // @ts-ignore
   public counterValue: number;
+  public counterClass: string = 'counter';
+  public isButtonPrimary: boolean = true;
 
   @ViewChild('counter') public counter!: ElementRef;
   @ViewChild('controls') public controls!: CounterControlsComponent;

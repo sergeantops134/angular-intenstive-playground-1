@@ -1,6 +1,26 @@
-<div #counter>{{ counterValue | currency }}</div>
-<button>Add 1</button>
+<div #counter
+     [ngClass]="counterClass"
+>{{ counterValue }}</div>
+
+<img [ngSrc]="'/assets/some-image.webp'" alt="" fill>
+
+<!--[ngClass]="{-->
+<!--'btn-primary': isButtonPrimary-->
+<!--}"-->
+<button
+    class="button"
+    [class.btn]="true"
+    [class.btn-primary]="isButtonPrimary"
+    [ngStyle]="{
+      'max-height.px': 24
+    }"
+    [attr.aria-label]="'Add 1'"
+>Add 1</button>
+<!--aria-label="Add 1" is wrong!!-->
+
 
 <app-counter-controls #controls>
   <p>This is me controls!</p>
+  <div class="header">This is header! <span>icon</span></div>
+  <div class="footer">This is footer!</div>
 </app-counter-controls>

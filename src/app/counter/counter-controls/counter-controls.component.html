@@ -1,3 +1,29 @@
-<p>counter-controls works!</p>
-<ng-content></ng-content>
+<ng-content select=".header"></ng-content>
+<p *ngIf="false">counter-controls works!</p>
+<app-tooltip [text]="tooltipContent"/>
 <ng-container *ngTemplateOutlet="label"></ng-container>
+<ng-content select=".footer"></ng-content>
+
+<div *ngIf="dummyMethod() as dummy">
+  <p>{{ dummy }}</p>
+  <p>{{ dummy }}</p>
+  <p>{{ dummy }}</p>
+</div>
+
+<ng-container *ngIf="users.length; else elseBlock">
+  <ng-container *ngFor="let user of users; let i = index; trackBy: trackByFn">
+    <div>{{i}}. {{ user.name }} is {{ user.age }}</div>
+  </ng-container>
+</ng-container>
+<ng-template #elseBlock>Loading...</ng-template>
+
+<ng-container *ngTemplateOutlet="someContent; context : { user: 'new user' }"></ng-container>
+<ng-container *ngTemplateOutlet="someContent; context : { user: 'another user' }"></ng-container>
+
+<ng-template #someContent let-user="user">
+  {{ user }}
+</ng-template>
+
+<ng-template #tooltipContent>
+  <p>Some tooltip text!</p><span>icon</span>
+</ng-template>
