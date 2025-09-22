@@ -1,5 +1,7 @@
 import { NgModule } from "@angular/core";
 import { AppComponent } from "./app.component";
+import { RouterModule } from "@angular/router";
+import { CounterComponent } from "./counter/counter.component";
 
 @NgModule({
   declarations: [
@@ -11,6 +13,13 @@ import { AppComponent } from "./app.component";
   ],
   providers: [],
 
+  imports: [
+    RouterModule.forRoot([]),
+    RouterModule.forChild([
+      { path: '', component: AppComponent },
+      { path: 'counter', component: CounterComponent },
+    ])
+  ],
   exports: [
     // AppComponent,
     // CoolDirective

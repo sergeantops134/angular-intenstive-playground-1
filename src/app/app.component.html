@@ -6,3 +6,16 @@
   [class]="'counter-container'"
   (click)="onCounterContainerClicked($event)"
 ></div>
+
+<a href="#" routerLink="home" routerLinkActive="active">Home</a>
+<a href="#" routerLink="404" routerLinkActive="active">Not found page</a>
+
+
+<router-outlet/>
+
+<!--incorrect-->
+<!--@if (some) {-->
+<!--  <app-rxjs-showcase></app-rxjs-showcase>-->
+<!--} @else if (anotherCOnditoin) {-->
+<!--  <app-change-detection-playground></app-change-detection-playground>-->
+<!--}-->

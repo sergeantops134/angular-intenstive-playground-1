@@ -12,6 +12,11 @@ import { CounterComponent } from "./counter/counter.component";
 import { DatePipe } from "@angular/common";
 import { DummyService } from "./services/dummy.service";
 import { SophisticatedEntityModel } from "./models/showacse.model";
+import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
+import { RxjsShowcaseComponent } from "./rxjs-showcase/rxjs-showcase.component";
+import {
+  ChangeDetectionPlaygroundComponent
+} from "./change-detection-playground/change-detection-playground.component";
 
 const injectionToken = new InjectionToken('injectionToken');
 
@@ -21,6 +26,11 @@ const injectionToken = new InjectionToken('injectionToken');
   imports: [
     CounterComponent,
     DatePipe,
+    RouterOutlet,
+    RxjsShowcaseComponent,
+    ChangeDetectionPlaygroundComponent,
+    RouterLink,
+    RouterLinkActive,
     // CoolDirective
     // CoolPipe
   ],
