@@ -11,6 +11,7 @@ import {
 import { CounterComponent } from "./counter/counter.component";
 import { DatePipe } from "@angular/common";
 import { DummyService } from "./services/dummy.service";
+import { SophisticatedEntityModel } from "./models/showacse.model";
 
 const injectionToken = new InjectionToken('injectionToken');
 
@@ -62,6 +63,8 @@ const injectionToken = new InjectionToken('injectionToken');
 export class AppComponent implements OnInit {
   public title: string = 'angular-intensive-playground';
   public initialValueForFirstCounter: number = 10;
+  // @ts-ignore
+  private sophisticatedEntityModel: SophisticatedEntityModel;
 
   private readonly dummyService: DummyService | null = inject(DummyService, {
     optional: true,
@@ -87,13 +90,24 @@ export class AppComponent implements OnInit {
   public ngOnInit(): void {
     console.log('AppComponent.ngOnInit()');
     this.dummyService?.dummyMethod();
+
+    // getting some sophisticated data
+    this.sophisticatedEntityModel = new SophisticatedEntityModel({
+      someProp1: 34,
+      someProp2: 5,
+      someProp3: 2,
+      someProp4: 91
+    })
   }
 
   public doSomething(): void {
     console.log('AppComponent.doSomething()');
+    // updating some sophisticated data
+    this.sophisticatedEntityModel.setImportantInfo(42);
   }
 
   public onCounterContainerClicked(event: MouseEvent): void {
-
+    // reading transformed (prepared) data
+    console.log(this.sophisticatedEntityModel.getImportantInfo());;
   }
 }
