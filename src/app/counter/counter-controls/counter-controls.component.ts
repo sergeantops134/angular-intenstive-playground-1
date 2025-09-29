@@ -3,17 +3,16 @@ import { NgComponentOutlet, NgForOf, NgIf, NgTemplateOutlet } from "@angular/com
 import { TooltipComponent } from "./tooltip/tooltip.component";
 
 @Component({
-  selector: 'app-counter-controls',
-  standalone: true,
-  imports: [
-    NgComponentOutlet,
-    NgTemplateOutlet,
-    NgIf,
-    NgForOf,
-    TooltipComponent
-  ],
-  templateUrl: './counter-controls.component.html',
-  styleUrl: './counter-controls.component.scss'
+    selector: 'app-counter-controls',
+    imports: [
+        NgComponentOutlet,
+        NgTemplateOutlet,
+        NgIf,
+        NgForOf,
+        TooltipComponent
+    ],
+    templateUrl: './counter-controls.component.html',
+    styleUrl: './counter-controls.component.scss'
 })
 export class CounterControlsComponent {
   @ContentChild('p') public label!: TemplateRef<unknown>;

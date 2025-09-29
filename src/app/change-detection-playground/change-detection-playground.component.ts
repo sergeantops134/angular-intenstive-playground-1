@@ -12,12 +12,11 @@ import { SomeApiService } from "./some-api.service";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 @Component({
-  selector: 'app-change-detection-playground',
-  standalone: true,
-  imports: [],
-  templateUrl: './change-detection-playground.component.html',
-  styleUrl: './change-detection-playground.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+    selector: 'app-change-detection-playground',
+    imports: [],
+    templateUrl: './change-detection-playground.component.html',
+    styleUrl: './change-detection-playground.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ChangeDetectionPlaygroundComponent implements OnInit, AfterViewInit {
   private readonly someApiService: SomeApiService = inject(SomeApiService);

@@ -18,12 +18,11 @@ import { HttpClient, provideHttpClient } from "@angular/common/http";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 
 @Component({
-  selector: 'app-rxjs-showcase',
-  standalone: true,
-  imports: [],
-  providers: [provideHttpClient()],
-  templateUrl: './rxjs-showcase.component.html',
-  styleUrl: './rxjs-showcase.component.scss'
+    selector: 'app-rxjs-showcase',
+    imports: [],
+    providers: [provideHttpClient()],
+    templateUrl: './rxjs-showcase.component.html',
+    styleUrl: './rxjs-showcase.component.scss'
 })
 export class RxjsShowcaseComponent implements OnInit, OnDestroy {
   public someData$: Observable<number> | null = null;

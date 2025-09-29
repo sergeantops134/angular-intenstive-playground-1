@@ -9,20 +9,19 @@ import {
 } from "@angular/forms";
 
 @Component({
-  selector: 'app-skills',
-  standalone: true,
-  imports: [
-      ReactiveFormsModule
-  ],
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => SkillsComponent),
-      multi: true
-    }
-  ],
-  templateUrl: './skills.component.html',
-  styleUrl: './skills.component.scss'
+    selector: 'app-skills',
+    imports: [
+        ReactiveFormsModule
+    ],
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => SkillsComponent),
+            multi: true
+        }
+    ],
+    templateUrl: './skills.component.html',
+    styleUrl: './skills.component.scss'
 })
 export class SkillsComponent implements ControlValueAccessor, Validator {
 

@@ -21,54 +21,51 @@ import {
 const injectionToken = new InjectionToken('injectionToken');
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [
-    CounterComponent,
-    DatePipe,
-    RouterOutlet,
-    RxjsShowcaseComponent,
-    ChangeDetectionPlaygroundComponent,
-    RouterLink,
-    RouterLinkActive,
-    // CoolDirective
-    // CoolPipe
-  ],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    DummyService, // useClass
-    // { // the same as above, but unwanted
-    //   provide: DummyService,
-    //   useClass: DummyService
-    // }
-    {
-      provide: injectionToken,
-      useExisting: DummyService
-    },
-    {
-      provide: DummyService,
-      useFactory: () => {
-        return Math.random() > 0.5 ? new DummyService() : {};
-      }
-    },
-    {
-      provide: DummyService,
-      useValue: {
-        dummyMethod: () => {
-          console.log('DummyService.dummyMethod()');
+    selector: 'app-root',
+    imports: [
+        CounterComponent,
+        DatePipe,
+        RouterOutlet,
+        RxjsShowcaseComponent,
+        ChangeDetectionPlaygroundComponent,
+        RouterLink,
+        RouterLinkActive,
+        // CoolDirective
+        // CoolPipe
+    ],
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        DummyService, // useClass
+        // { // the same as above, but unwanted
+        //   provide: DummyService,
+        //   useClass: DummyService
+        // }
+        {
+            provide: injectionToken,
+            useExisting: DummyService
+        },
+        {
+            provide: DummyService,
+            useFactory: () => {
+                return Math.random() > 0.5 ? new DummyService() : {};
+            }
+        },
+        {
+            provide: DummyService,
+            useValue: {
+                dummyMethod: () => {
+                    console.log('DummyService.dummyMethod()');
+                }
+            }
+        },
+        {
+            provide: injectionToken,
+            useValue: 'A very long string'
         }
-      }
-    },
-    {
-      provide: injectionToken,
-      useValue: 'A very long string'
-    }
-  ],
-  viewProviders: [
-
-  ]
+    ],
+    viewProviders: []
 })
 export class AppComponent implements OnInit {
   public title: string = 'angular-intensive-playground';

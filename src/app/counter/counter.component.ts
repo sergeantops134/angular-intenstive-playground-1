@@ -12,16 +12,15 @@ import { CounterControlsComponent } from "./counter-controls/counter-controls.co
 import { NgClass, NgOptimizedImage, NgStyle } from "@angular/common";
 
 @Component({
-  selector: 'app-counter',
-  standalone: true,
-  imports: [
-    CounterControlsComponent,
-    NgClass,
-    NgStyle,
-    NgOptimizedImage
-  ],
-  templateUrl: './counter.component.html',
-  styleUrl: './counter.component.scss'
+    selector: 'app-counter',
+    imports: [
+        CounterControlsComponent,
+        NgClass,
+        NgStyle,
+        NgOptimizedImage
+    ],
+    templateUrl: './counter.component.html',
+    styleUrl: './counter.component.scss'
 })
 export class CounterComponent implements AfterViewInit, OnInit {
   @Input() public initialCounterValue: number = 0;

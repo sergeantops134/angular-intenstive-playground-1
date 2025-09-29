@@ -3,17 +3,16 @@ import { NgSwitch, NgSwitchCase, NgSwitchDefault, NgTemplateOutlet } from "@angu
 import { CustomDirectiveDirective } from "../../../custom-directive.directive";
 
 @Component({
-  selector: 'app-tooltip',
-  standalone: true,
-  imports: [
-    NgTemplateOutlet,
-    NgSwitch,
-    NgSwitchCase,
-    NgSwitchDefault,
-    CustomDirectiveDirective
-  ],
-  templateUrl: './tooltip.component.html',
-  styleUrl: './tooltip.component.scss'
+    selector: 'app-tooltip',
+    imports: [
+        NgTemplateOutlet,
+        NgSwitch,
+        NgSwitchCase,
+        NgSwitchDefault,
+        CustomDirectiveDirective
+    ],
+    templateUrl: './tooltip.component.html',
+    styleUrl: './tooltip.component.scss'
 })
 export class TooltipComponent {
   // @ts-ignore

@@ -49,14 +49,13 @@ const myValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | 
 }
 
 @Component({
-  selector: 'app-job-application',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    SkillsComponent
-  ],
-  templateUrl: './job-application.component.html',
-  styleUrl: './job-application.component.scss'
+    selector: 'app-job-application',
+    imports: [
+        ReactiveFormsModule,
+        SkillsComponent
+    ],
+    templateUrl: './job-application.component.html',
+    styleUrl: './job-application.component.scss'
 })
 export class JobApplicationComponent implements OnInit {
     public jobForm: FormGroup<IJobApplicationForm> = new FormGroup<IJobApplicationForm>({
