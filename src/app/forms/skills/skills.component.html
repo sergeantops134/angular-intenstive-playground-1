@@ -1,0 +1,6 @@
+<form class="skills">
+  @for (skill of skills.controls; track $index) {
+    <input type="text" [formControl]="skill" />
+  }
+</form>
+<button (click)="addSkill()">Add skill</button>

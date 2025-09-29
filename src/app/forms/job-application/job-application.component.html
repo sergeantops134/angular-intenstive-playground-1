@@ -1,0 +1,24 @@
+<form [formGroup]="jobForm">
+  <input type="text" formControlName="jobName" />
+  @let jobNameControl = jobForm.controls.jobName;
+  @if (jobNameControl.invalid && jobNameControl.touched) {
+    @if (jobNameControl.errors?.['required']) {
+      <span class="error"> Please enter the job name you are applying to! </span>
+    }
+    @if (jobNameControl.errors?.['minLength']) {
+      <span class="error"> Minimum length is 3! </span>
+    }
+  }
+  <input type="number" formControlName="age"/>
+  <input type="text" formControlName="cv"/>
+  <app-skills formControlName="skills" />
+</form>
+@if (jobForm.invalid && jobForm.controls.cv.touched && jobForm.controls.jobName.touched) {
+  @if (jobForm.errors?.['minLengthCombined']) {
+    <span> Combined length is {{ jobForm.errors['minLengthCombined'] }} </span>
+  }
+}
+
+<!--<app-skills [formControl]=""/>-->
+
+<input type="checkbox" [formControl]="haveNoCvControl">
