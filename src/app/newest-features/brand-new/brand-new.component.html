@@ -1,1 +1,59 @@
-<p>brand-new works!</p>
+@let myVariable = linkedCountSig() + anotherLinkedCountSig();
+
+<div>
+  {{ countSig() }}
+  {{ doubledCountSig() + myVariable }}
+</div>
+
+@let anotherVar = countSig() > 10;
+<!--HTTP request or another kind of an observable-->
+@if (anotherVar; as count) {
+  <p>Count is greater than 10!</p>
+  {{ count }}
+} @else if (countSig() < 5) {
+  <p>Cound is between 5 and 10</p>
+} @else {
+  <p>Count is less than 5</p>
+
+  {{ myVariable }}
+}
+
+@for (i of arraySig(); track i) {
+  <p>{{ i }}</p>
+  {{ $index }}
+  {{ $even }}
+  {{ $odd }}
+}
+
+@switch (doubledCountSig()) {
+  @case (10) {
+    <p>Doubled count is 10!</p>
+  }
+  @case (20) {
+    <p>Doubled count is 20!</p>
+  }
+  @default {
+    <p>Doubled count is not 10 or 20!</p>
+    {{ myVariable }}
+  }
+}
+
+@defer {
+  <p>Deferred content!</p>
+<!--  This is a very large component-->
+} @placeholder {
+  <p>Placeholder</p>
+} @loading {
+  <p>Loading...</p>
+} @error {
+  <p>Error!</p>
+}
+
+@for (i of arraySig(); track i) {
+  @defer (on viewport) {
+    <p>Deferred content!</p>
+  } @placeholder {
+    <p>Placeholder</p>
+  }
+}
+
